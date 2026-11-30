@@ -35,6 +35,11 @@ function main(): void {
   if (BIO.trim().length === 0) {
     throw new Error("Bio must not be only white space.");
   }
+  // The judge reads one line: a stray newline would split the bio
+  // into two lines and break the "one-line bio" brief.
+  if (/[\r\n]/.test(BIO)) {
+    throw new Error("Bio must be a single line with no line breaks.");
+  }
 
   mkdirSync(dirname(OUT_PATH), { recursive: true });
   writeFileSync(OUT_PATH, BIO, "utf8");
